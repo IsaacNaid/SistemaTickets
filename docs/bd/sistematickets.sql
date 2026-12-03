@@ -23,10 +23,14 @@ ALTER USER TICKETS_APP QUOTA UNLIMITED ON DATA;
 ALTER SESSION SET CURRENT_SCHEMA = TICKETS_APP;
 
 -- Personas que entran al sistema (solicitantes y tecnicos)
+-- PASSWORD_HASH guarda la contrasena cifrada (PBKDF2), NUNCA en texto plano.
+-- ROL toma USUARIO por defecto: las cuentas de "Crear cuenta" no pueden ser TECNICO.
 CREATE TABLE USUARIOS (
                           ID_USUARIO      NUMBER GENERATED ALWAYS AS IDENTITY,
+                          NOMBRE          VARCHAR2(100)                 NOT NULL,
                           CORREO          VARCHAR2(120)                 NOT NULL,
-                          ROL             VARCHAR2(20)                  NOT NULL,
+                          PASSWORD_HASH   VARCHAR2(255)                 NOT NULL,
+                          ROL             VARCHAR2(20) DEFAULT 'USUARIO' NOT NULL,
                           FECHA_REGISTRO  TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
                           CONSTRAINT PK_USUARIOS        PRIMARY KEY (ID_USUARIO),
                           CONSTRAINT UQ_USUARIOS_CORREO UNIQUE (CORREO),
@@ -74,8 +78,16 @@ CREATE INDEX IX_HISTORIAL_FECHA ON HISTORIAL_ATENCION (FECHA);
 -- ---------------------------------------------------------------------
 -- PARTE 3. Datos minimos para probar la conexion
 -- ---------------------------------------------------------------------
-INSERT INTO USUARIOS (CORREO, ROL) VALUES ('usuario@utez.edu.mx', 'USUARIO');
-INSERT INTO USUARIOS (CORREO, ROL) VALUES ('tecnico@utez.edu.mx', 'TECNICO');
+-- Contrasenas de prueba: solo por mensaje privado. Aqui solo va su hash
+-- (ver src/main/java/.../security/PasswordHash.java).
+INSERT INTO USUARIOS (NOMBRE, CORREO, PASSWORD_HASH, ROL) VALUES (
+                                                                     'Usuario de Prueba', 'usuario@utez.edu.mx',
+                                                                     'pbkdf2_sha256$210000$gonXFrFar37LORl2ukH/wQ==$FqzPfF6Tc1UD/cej35NBqcrA2nVEF+890VqI1fFZnXU=',
+                                                                     'USUARIO');
+INSERT INTO USUARIOS (NOMBRE, CORREO, PASSWORD_HASH, ROL) VALUES (
+                                                                     'Tecnico de Soporte', 'tecnico@utez.edu.mx',
+                                                                     'pbkdf2_sha256$210000$uf8xvZ+YBHPvPVhsVJAkKg==$M+GenpS7N1uJcNxbLoQCj/yR5Vo5wuhdFxFqKjgZll0=',
+                                                                     'TECNICO');
 COMMIT;
 
 
@@ -83,5 +95,5 @@ COMMIT;
 -- PARTE 4. Verificacion (debe mostrar 3 tablas y 2 usuarios)
 -- ---------------------------------------------------------------------
 SELECT TABLE_NAME FROM ALL_TABLES WHERE OWNER = 'TICKETS_APP' ORDER BY TABLE_NAME;
-SELECT ID_USUARIO, CORREO, ROL FROM USUARIOS;
+SELECT ID_USUARIO, NOMBRE, CORREO, ROL FROM USUARIOS;
 

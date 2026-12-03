@@ -41,3 +41,8 @@ build/
 target/
 *.iml
 .DS_Store
+
+### Base de datos (NUNCA subir credenciales ni wallet) ###
+src/main/resources/db.properties
+Wallet_*/
+Wallet_*.zip

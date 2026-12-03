@@ -1,0 +1,11 @@
+# =====================================================================
+#  PLANTILLA de conexion a la base de datos.
+#
+#  1. Copia este archivo en la misma carpeta con el nombre: db.properties
+#  2. Llena tus datos reales en db.properties.
+#  3. db.properties esta en .gitignore: NUNCA se sube a GitHub.
+#
+# =====================================================================
+db.url=jdbc:oracle:thin:@sistematickets_tp?TNS_ADMIN=C:/wallets/Wallet_sistematickets
+db.user=TICKETS_APP
+db.password=ESCRIBE_AQUI_LA_CONTRASENA

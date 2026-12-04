@@ -102,7 +102,12 @@
 
             <section class="card">
 
-                <!-- Buscador adaptado a .form-row y .form-group del CSS oficial -->
+                <%
+                    String ordenActual = (String) request.getAttribute("ordenActual");
+                    boolean ordenadoPorPrioridad = "prioridad".equalsIgnoreCase(ordenActual);
+                %>
+
+                <!-- Buscador (Búsqueda Binaria) y Botones de Ordenamiento (Selección) -->
                 <form action="${pageContext.request.contextPath}/usuario/mis-tickets" method="get" class="form-stack">
                     <div class="form-row">
                         <div class="form-group">
@@ -113,7 +118,14 @@
                         </div>
                         <div class="form-actions" style="justify-content: flex-start; margin-top: 0;">
                             <button type="submit" class="btn btn-primary">Buscar</button>
-                            <a href="${pageContext.request.contextPath}/usuario/mis-tickets" class="btn btn-secondary">Ver todos</a>
+                            <a href="${pageContext.request.contextPath}/usuario/mis-tickets?ordenar=prioridad"
+                               class="btn <%= ordenadoPorPrioridad ? "btn-primary" : "btn-secondary" %>">
+                                Ordenar por prioridad
+                            </a>
+                            <a href="${pageContext.request.contextPath}/usuario/mis-tickets"
+                               class="btn <%= !ordenadoPorPrioridad && (request.getAttribute("folioBuscado") == null || request.getAttribute("folioBuscado").toString().isEmpty()) ? "btn-primary" : "btn-secondary" %>">
+                                Orden original
+                            </a>
                         </div>
                     </div>
                 </form>

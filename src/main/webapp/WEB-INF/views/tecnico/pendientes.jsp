@@ -66,6 +66,9 @@
             <a href="<%= ctx %>/tecnico/pendientes" class="sidebar-link active">
                 <span class="sidebar-icon">☰</span> Tickets pendientes
             </a>
+            <a href="<%= ctx %>/tecnico/historial" class="sidebar-link">
+                <span class="sidebar-icon">↺</span> Historial reciente
+            </a>
         </nav>
 
         <div class="sidebar-footer">

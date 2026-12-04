@@ -29,6 +29,7 @@ public class AtenderTicketServlet extends HttpServlet {
             session.setAttribute("mensajeError", "No hay tickets pendientes");
         } else {
             ticket.setEstado("EN_PROCESO");
+            AppData.getPilaHistorial().apilar(ticket); //agregamos el ticket a la pila de historial LIFO
             session.setAttribute("ticketAtendido", ticket);
             session.setAttribute("mensajeExito",
                     "Se atendio el ticket " + ticket.getFolio() + ". Ahora esta EN_PROCESO.");

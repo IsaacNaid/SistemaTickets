@@ -5,23 +5,19 @@ import mx.edu.utez.sistematickets.model.Ticket;
 import java.util.ArrayList;
 import java.util.List;
 
-/** TAD ColaTickets (FIFO) con nodos enlazados. */
 public class ColaTickets {
 
     private NodoTicket frente;
-    private NodoTicket fin;   // "final" es palabra reservada en Java
+    private NodoTicket fin;
     private int tamanio;
 
     public ColaTickets() {
-        this.frente = null;
-        this.fin = null;
-        this.tamanio = 0;
+        frente = null;
+        fin = null;
+        tamanio = 0;
     }
 
-    public synchronized void encolar(Ticket ticket) {
-        if (ticket == null) {
-            throw new IllegalArgumentException("El ticket no puede ser null");
-        }
+    public void encolar(Ticket ticket) {
         NodoTicket nuevo = new NodoTicket(ticket);
         if (estaVacia()) {
             frente = nuevo;
@@ -32,40 +28,39 @@ public class ColaTickets {
         tamanio++;
     }
 
-    /** Retira y devuelve el ticket del frente; null si la cola está vacía. */
-    public synchronized Ticket desencolar() {
+    public Ticket desencolar() {
         if (estaVacia()) {
             return null;
         }
-        Ticket atendido = frente.getTicket();
+        Ticket ticket = frente.getTicket();
         frente = frente.getSiguiente();
-        if (frente == null) {
-            fin = null;
-        }
         tamanio--;
-        return atendido;
+        if (frente == null) {   // se vació: fin también debe ser null
+            fin = null;
+            tamanio = 0;
+        }
+        return ticket;
     }
 
-    public synchronized Ticket consultarPrimero() {
+    public Ticket consultarPrimero() {
         return estaVacia() ? null : frente.getTicket();
     }
 
-    public synchronized boolean estaVacia() {
+    public boolean estaVacia() {
         return frente == null;
     }
 
-    public synchronized int tamanio() {
+    public int tamanio() {
         return tamanio;
     }
 
-    /** Recorre de frente a final y devuelve una copia (no modifica la cola). */
-    public synchronized List<Ticket> recorrer() {
-        List<Ticket> tickets = new ArrayList<>();
+    public List<Ticket> recorrer() {
+        List<Ticket> lista = new ArrayList<>();
         NodoTicket actual = frente;
         while (actual != null) {
-            tickets.add(actual.getTicket());
+            lista.add(actual.getTicket());
             actual = actual.getSiguiente();
         }
-        return tickets;
+        return lista;
     }
 }

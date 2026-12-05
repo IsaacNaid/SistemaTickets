@@ -23,7 +23,6 @@ public class InicioUsuarioServlet extends HttpServlet {
 
         HttpSession session = request.getSession(false);
 
-        // Si no existe sesión, regresamos al login.
         if (session == null || session.getAttribute("correo") == null) {
             response.sendRedirect(request.getContextPath() + "/");
             return;
@@ -39,10 +38,7 @@ public class InicioUsuarioServlet extends HttpServlet {
         int pendientes = 0;
         int resueltos = 0;
 
-        /*
-         * Recorremos la lista general y contamos solamente
-         * los tickets pertenecientes al usuario que inició sesión.
-         */
+        // Contamos solo los tickets del usuario
         for (Ticket ticket : tickets) {
 
             if (ticket.getUsuario() != null

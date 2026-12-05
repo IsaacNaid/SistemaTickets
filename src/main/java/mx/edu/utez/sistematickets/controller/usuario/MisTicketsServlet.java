@@ -35,11 +35,9 @@ public class MisTicketsServlet extends HttpServlet {
         String folioBuscado = request.getParameter("folio");
         String ordenar = request.getParameter("ordenar");
 
-        // Lista general con todos los tickets del sistema.
         List<Ticket> listaGeneral = AppData.getListaGeneral();
 
-        // Creamos una lista solamente con los tickets
-        // pertenecientes al usuario que inicio sesion.
+        // Solo los tickets de este usuario
         List<Ticket> listaBase = new ArrayList<>();
 
         for (Ticket ticket : listaGeneral) {
@@ -54,7 +52,7 @@ public class MisTicketsServlet extends HttpServlet {
 
         if (folioBuscado != null && !folioBuscado.trim().isEmpty()) {
 
-            // Busqueda binaria solamente entre los tickets del usuario.
+            // Busqueda binaria
             ticketsAMostrar = new ArrayList<>();
 
             Ticket encontrado =
@@ -69,13 +67,12 @@ public class MisTicketsServlet extends HttpServlet {
 
         } else if ("prioridad".equalsIgnoreCase(ordenar)) {
 
-            // Selection Sort solamente sobre los tickets del usuario.
+            // Selection Sort
             ticketsAMostrar =
                     OrdenamientoTickets.ordenarPorPrioridadSeleccion(listaBase);
 
         } else {
 
-            // Orden original de los tickets del usuario.
             ticketsAMostrar = listaBase;
         }
 

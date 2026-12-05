@@ -11,8 +11,7 @@ import java.util.List;
 
 public class TicketDAO {
 
-    // Guarda un ticket en Oracle.
-    // El usuario del objeto Ticket es un correo, por eso buscamos su ID en USUARIOS.
+    // Guarda el ticket, el ID del usuario se busca por su correo
     public boolean insertar(Ticket ticket) {
 
         String sql = """
@@ -41,7 +40,7 @@ public class TicketDAO {
         }
     }
 
-    // Obtiene todos los tickets guardados en Oracle.
+    // Todos los tickets
     public List<Ticket> listarTodos() {
 
         List<Ticket> tickets = new ArrayList<>();
@@ -76,8 +75,7 @@ public class TicketDAO {
         return tickets;
     }
 
-    // Obtiene solamente los tickets pendientes.
-    // FECHA_CREACION mantiene el orden FIFO.
+    // Pendientes en orden de llegada
     public List<Ticket> listarPendientes() {
 
         List<Ticket> tickets = new ArrayList<>();
@@ -116,7 +114,7 @@ public class TicketDAO {
         return tickets;
     }
 
-    // Cambia el estado de un ticket existente.
+    //Cambia el estado del ticket
     public boolean actualizarEstado(String folio, String estado) {
 
         String sql = """
@@ -139,8 +137,7 @@ public class TicketDAO {
         }
     }
 
-    // Busca el número mayor de los folios existentes.
-    // Ejemplo: si el mayor es T-008, devuelve 8.
+    // Folio mas alto
     public int obtenerUltimoNumeroFolio() {
 
         String sql = """
@@ -163,7 +160,7 @@ public class TicketDAO {
         return 0;
     }
 
-    // Convierte una fila de Oracle en un objeto Ticket.
+    // Pasa una fila a Ticket
     private Ticket convertirTicket(ResultSet rs) throws SQLException {
 
         Ticket ticket = new Ticket(

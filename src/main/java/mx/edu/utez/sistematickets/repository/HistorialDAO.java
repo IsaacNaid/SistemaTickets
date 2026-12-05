@@ -9,21 +9,10 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Acceso al historial de atención guardado en Oracle.
- *
- * La tabla HISTORIAL_ATENCION permite conservar qué tickets
- * fueron atendidos aunque el servidor Tomcat se reinicie.
- */
+// Historial en Oracle, para no perderlo si se reinicia Tomcat
 public class HistorialDAO {
 
-    /**
-     * Guarda una acción realizada sobre un ticket.
-     *
-     * Ejemplos de acción:
-     * ATENDIDO
-     * RESUELTO
-     */
+    // Guarda una accion
     public boolean registrar(String folio, Integer idTecnico, String accion) {
 
         String sql = """
@@ -57,15 +46,7 @@ public class HistorialDAO {
     }
 
 
-    /**
-     * Recupera los tickets que fueron atendidos.
-     *
-     * Se toma la primera acción ATENDIDO de cada ticket y
-     * se ordena del más antiguo al más reciente.
-     *
-     * AppData los apilará en este orden, por lo que el último
-     * atendido terminará correctamente en la cima de la pila.
-     */
+    // Tickets atendidos, del mas viejo al mas nuevo para apilarlos
     public List<Ticket> listarAtendidos() {
 
         List<Ticket> tickets = new ArrayList<>();

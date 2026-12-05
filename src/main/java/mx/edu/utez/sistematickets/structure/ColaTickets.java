@@ -5,11 +5,7 @@ import mx.edu.utez.sistematickets.model.Ticket;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * TAD ColaTickets.
- * Funciona con el principio FIFO:
- * el primer ticket que entra es el primero que sale.
- */
+//el primero que entra es el primero que sale
 public class ColaTickets {
 
     private NodoTicket frente;

@@ -10,10 +10,7 @@ import mx.edu.utez.sistematickets.structure.PilaHistorial;
 
 import java.io.IOException;
 
-/**
- * Mostramos el historial reciente de tickets atendidos.
- * Solo se lee la pila con recorrer() y consultarCima(): navegar aquí no apila ni desapila nada.
- */
+// Muestra el historial
 @WebServlet(name = "HistorialServlet", value = "/tecnico/historial")
 public class HistorialServlet extends HttpServlet {
 
@@ -23,7 +20,7 @@ public class HistorialServlet extends HttpServlet {
 
         PilaHistorial pila = AppData.getPilaHistorial();
 
-        request.setAttribute("historial", pila.recorrer());       // cima a fondo (más reciente primero)
+        request.setAttribute("historial", pila.recorrer()); // de la cima al fondo
         request.setAttribute("totalHistorial", pila.tamanio());
         request.setAttribute("cima", pila.consultarCima());
 

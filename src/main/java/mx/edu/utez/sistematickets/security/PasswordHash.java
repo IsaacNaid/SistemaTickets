@@ -7,19 +7,7 @@ import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/**
- * Genera y verifica hashes de contraseñas con PBKDF2-HMAC-SHA256 (incluido en Java, sin librerías extra).
- *
- * Formato guardado en USUARIOS.PASSWORD_HASH:
- *   pbkdf2_sha256$<iteraciones>$<salt Base64>$<hash Base64>
- *
- * - La contraseña NUNCA se guarda en texto plano.
- * - Cada contraseña lleva su propio salt aleatorio: dos usuarios con la misma contraseña tienen hashes distintos.
- *
- * Uso (para UsuarioDAO / registro / login):
- *   String hash = PasswordHash.generar(passwordDelFormulario);                 // al registrar
- *   boolean ok  = PasswordHash.verificar(passwordDelFormulario, hashDeOracle); // al hacer login
- */
+// Hash de contraseñas
 
 public final class PasswordHash {
     private static final String ALGORITMO = "PBKDF2WithHmacSHA256";
@@ -33,7 +21,7 @@ public final class PasswordHash {
 
     }
 
-    /** Devuelve el texto que se guarda en PASSWORD_HASH. */
+    // Genera el hash que se guarda en Oracle
     public static String generar(String password) {
         if (password == null || password.isEmpty()) {
             throw new IllegalArgumentException("La contraseña no puede estar vacia");
@@ -44,7 +32,7 @@ public final class PasswordHash {
         Base64.Encoder b64 = Base64.getEncoder();
         return PREFIJO + "$" + ITERACIONES + "$" + b64.encodeToString(salt) + "$" + b64.encodeToString(hash);
     }
-    /** es true si la contraseña escrita corresponde al hash guardado en Oracle Cloud. */
+    // Revisa si la contraseña coincide con el hash guardado
     public static boolean verificar(String password, String hashGuardado) {
         if (password == null || hashGuardado == null) {
             return false;

@@ -6,8 +6,7 @@ import java.util.List;
 
 public class OrdenamientoTickets {
 
-    // Ordena una COPIA de la lista de tickets por prioridad (ALTA -> MEDIA -> BAJA)
-    // utilizando el algoritmo de Selección (Selection Sort), sin modificar la colección original.
+    // Selection Sort por prioridad, sobre una copia
     public static List<Ticket> ordenarPorPrioridadSeleccion(List<Ticket> ticketsOriginales) {
         List<Ticket> copia = new ArrayList<>();
         if (ticketsOriginales == null) {
@@ -23,7 +22,7 @@ public class OrdenamientoTickets {
                 int pesoActual = obtenerPesoPrioridad(copia.get(j).getPrioridad());
                 int pesoSeleccionado = obtenerPesoPrioridad(copia.get(indiceMayorPrioridad).getPrioridad());
 
-                // Menor peso = mayor urgencia (1 = ALTA, 2 = MEDIA, 3 = BAJA)
+                // 1 es igual a ALTA, 2 es igual a MEDIA, 3 es igual a BAJA
                 if (pesoActual < pesoSeleccionado) {
                     indiceMayorPrioridad = j;
                 }
@@ -40,8 +39,7 @@ public class OrdenamientoTickets {
     }
 
 
-    // Ordena una COPIA de la lista por folio de forma ascendente (requisito previo
-    // indispensable para ejecutar la búsqueda binaria).
+    // Ordena por folio
     public static List<Ticket> ordenarPorFolioSeleccion(List<Ticket> ticketsOriginales) {
         List<Ticket> copia = new ArrayList<>();
         if (ticketsOriginales == null) {

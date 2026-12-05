@@ -26,7 +26,7 @@ public class AuthServlet extends HttpServlet {
         String correo = request.getParameter("correo");
         String password = request.getParameter("password");
 
-        // Validamos que los campos no vengan vacíos.
+        // Campos vacios
         if (correo == null || correo.isBlank()
                 || password == null || password.isBlank()) {
 
@@ -36,10 +36,9 @@ public class AuthServlet extends HttpServlet {
             return;
         }
 
-        // Buscamos al usuario en Oracle por su correo.
         Usuario usuario = usuarioDAO.buscarPorCorreo(correo);
 
-        // Si no existe el correo o la contraseña no coincide, no entra.
+        // Correo o contraseña incorrectos
         if (usuario == null
                 || !PasswordHash.verificar(password, usuario.getPasswordHash())) {
 
@@ -49,7 +48,7 @@ public class AuthServlet extends HttpServlet {
             return;
         }
 
-        // Las credenciales son correctas. Creamos la sesión.
+        //creamos la sesion
         HttpSession session = request.getSession();
 
         session.setAttribute("idUsuario", usuario.getIdUsuario());
@@ -57,8 +56,7 @@ public class AuthServlet extends HttpServlet {
         session.setAttribute("correo", usuario.getCorreo());
         session.setAttribute("rol", usuario.getRol());
 
-        // El rol ya no lo elige la persona.
-        // Se obtiene directamente de Oracle.
+        // El rol viene de Oracle
         if ("USUARIO".equalsIgnoreCase(usuario.getRol())) {
 
             response.sendRedirect(
@@ -73,8 +71,7 @@ public class AuthServlet extends HttpServlet {
 
         } else {
 
-            // Si por alguna razón tiene un rol no reconocido,
-            // destruimos la sesión.
+            // Rol desconocido, cerramos la sesion
             session.invalidate();
 
             response.sendRedirect(

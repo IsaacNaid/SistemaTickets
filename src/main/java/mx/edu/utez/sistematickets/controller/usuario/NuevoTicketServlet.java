@@ -72,7 +72,6 @@ public class NuevoTicketServlet extends HttpServlet {
             return;
         }
 
-        // El usuario se obtiene de la sesión.
         String usuario = session.getAttribute("correo").toString();
 
         String titulo =
@@ -125,7 +124,7 @@ public class NuevoTicketServlet extends HttpServlet {
                 usuario
         );
 
-        // Primero persistimos en Oracle.
+        // Primero se guarda en Oracle
         boolean guardado = ticketDAO.insertar(ticket);
 
         if (!guardado) {
@@ -151,8 +150,7 @@ public class NuevoTicketServlet extends HttpServlet {
             return;
         }
 
-        // Si Oracle respondió correctamente,
-        // actualizamos las estructuras en memoria.
+        // Si se guardo bien, actualizamos las estructuras
         synchronized (AppData.class) {
 
             AppData.getListaGeneral().add(ticket);

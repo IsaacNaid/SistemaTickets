@@ -7,12 +7,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- * Abre conexiones JDBC a la base de datos Oracle (Autonomous AI Database).
- * Uso:
- *   try (Connection cn = ConexionBD.obtenerConexion()) { ... }
- * El try-with-resources cierra la conexion automaticamente.
- */
+// Abre la conexion con Oracle
 public final class ConexionBD {
 
     private static final String ARCHIVO = "db.properties";
@@ -20,7 +15,6 @@ public final class ConexionBD {
 
     static {
         try {
-            // Registra el driver de Oracle (en Tomcat a veces no se registra solo)
             Class.forName("oracle.jdbc.OracleDriver");
         } catch (ClassNotFoundException e) {
             throw new IllegalStateException(

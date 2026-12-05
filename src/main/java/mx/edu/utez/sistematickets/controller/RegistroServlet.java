@@ -16,7 +16,6 @@ public class RegistroServlet extends HttpServlet {
 
     private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
-    // Muestra la pantalla de registro.
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -26,7 +25,6 @@ public class RegistroServlet extends HttpServlet {
     }
 
 
-    // Procesa el formulario de registro.
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -39,7 +37,7 @@ public class RegistroServlet extends HttpServlet {
         String confirmarPassword = request.getParameter("confirmarPassword");
 
 
-        // Validamos campos vacíos.
+        // Campos vacios
         if (nombre == null || nombre.isBlank()
                 || correo == null || correo.isBlank()
                 || password == null || password.isBlank()
@@ -56,7 +54,7 @@ public class RegistroServlet extends HttpServlet {
         correo = correo.trim();
 
 
-        // Validamos que las contraseñas coincidan.
+        // Las contraseñas tienen que coincidir
         if (!password.equals(confirmarPassword)) {
 
             response.sendRedirect(
@@ -66,7 +64,7 @@ public class RegistroServlet extends HttpServlet {
         }
 
 
-        // Evitamos registrar dos cuentas con el mismo correo.
+        // Que no se repita el correo
         if (usuarioDAO.buscarPorCorreo(correo) != null) {
 
             response.sendRedirect(
@@ -76,25 +74,22 @@ public class RegistroServlet extends HttpServlet {
         }
 
 
-        // Creamos el usuario.
         Usuario usuario = new Usuario();
 
         usuario.setNombre(nombre);
         usuario.setCorreo(correo);
 
-        // La contraseña se guarda con hash, nunca en texto plano.
+        // Se guarda con hash
         usuario.setPasswordHash(
                 PasswordHash.generar(password)
         );
 
 
-        // UsuarioDAO registra automáticamente el rol como USUARIO.
         boolean registrado = usuarioDAO.registrar(usuario);
 
 
         if (registrado) {
 
-            // Regresamos al login mostrando que el registro fue exitoso.
             response.sendRedirect(
                     request.getContextPath() + "/?registro=ok"
             );

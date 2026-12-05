@@ -9,7 +9,7 @@ import java.sql.SQLException;
 
 public class UsuarioDAO {
 
-    // Busca un usuario por su correo.
+    // Busca por correo
     public Usuario buscarPorCorreo(String correo) {
 
         String sql = """
@@ -47,8 +47,7 @@ public class UsuarioDAO {
     }
 
 
-    // Registra un usuario nuevo.
-    // Todas las cuentas nuevas se registran como USUARIO.
+    // Las cuentas nuevas siempre son USUARIO
     public boolean registrar(Usuario usuario) {
 
         String sql = """

@@ -3,13 +3,12 @@ package mx.edu.utez.sistematickets.structure;
 import mx.edu.utez.sistematickets.model.Ticket;
 
 
-//Nodo de la pila de historial, aqui guarda una referencia al ticket atendido
-//(no una copia para aclarar) y al nodo que esta debajo de la pila
+// Nodo de la pila
 
 public class NodoHistorial {
-    //el ticket que se atendio
+    // ticket atendido
     private Ticket ticket;
-    //el nodo que quedo debajo en la pila (es nullo es el fondo)
+    // el de abajo
     private NodoHistorial siguiente;
 
     public NodoHistorial(Ticket ticket){

@@ -5,16 +5,12 @@ import mx.edu.utez.sistematickets.model.Ticket;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * TAD PilaHistorial (LIFO) con nodos enlazados.
- * Guarda el historial de tickets atendidos: el último atendido queda en la cima.
- *   cima -> [T-003] -> [T-002] -> [T-001] -> null
- */
+//el ultimo ticket atendido queda en la cima
 
 public class PilaHistorial {
-    // último ticket atendido
+    // ultimo ticket atendido
     private NodoHistorial cima;
-    // cuántos tickets hay en el historial
+    // cuantos hay
     private int tamanio;
 
     public PilaHistorial(){
@@ -22,18 +18,18 @@ public class PilaHistorial {
         this.tamanio = 0;
     }
 
-    //aqui coloca el ticket en la cima
+    // pone el ticket en la cima
     public synchronized void apilar(Ticket ticket){
         if (ticket == null) {
             throw new IllegalArgumentException("El ticket no puede ser null");
         }
         NodoHistorial nuevo = new NodoHistorial(ticket);
-        nuevo.setSiguiente(cima); //el nuevo apuntara a la cima anterior
-        cima = nuevo; //el nuevo pasa a ser la cima
+        nuevo.setSiguiente(cima);
+        cima = nuevo;
         tamanio++;
     }
 
-    //Retira y devuelve el ticket de la cima; sera nullo si la pila llegara a estar vacia
+    // saca el de la cima, null si esta vacia
     public synchronized Ticket desapilar() {
         if (estaVacia()) {
             return null;
@@ -44,7 +40,7 @@ public class PilaHistorial {
         return retirado;
     }
 
-    //Aqui Devuelve el ticket de la cima sin retirarlo, estara nullo si esta vacia
+    // ve la cima sin sacarla
     public synchronized Ticket consultarCima() {
         return estaVacia() ? null : cima.getTicket();
     }
@@ -62,8 +58,7 @@ public class PilaHistorial {
         tamanio = 0;
     }
 
-    //Aqui recorremos de la cima al fondo (mas reciente primero) y devuelve una copia
-    //No modifica la pila.  0(n)
+    // de la cima al fondo
     public synchronized List<Ticket> recorrer() {
         List<Ticket> tickets = new ArrayList<>();
         NodoHistorial actual = cima;

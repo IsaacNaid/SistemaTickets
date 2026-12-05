@@ -9,13 +9,13 @@ import java.util.List;
 
 public class AppData {
 
-    // Estructura 1: lista general de tickets
+    // Lista general de tickets
     private static final List<Ticket> listaGeneral = new ArrayList<>();
 
-    // Estructura 2: cola FIFO de tickets pendientes
+    // Cola FIFO de pendientes
     private static final ColaTickets colaPendientes = new ColaTickets();
 
-    // Estructura 3: pila LIFO de tickets atendidos
+    // Pila LIFO de atendidos
     private static final PilaHistorial pilaHistorial = new PilaHistorial();
 
     private static final TicketDAO ticketDAO = new TicketDAO();
@@ -64,18 +64,7 @@ public class AppData {
         return null;
     }
 
-    /**
-     * Carga las estructuras en memoria usando los datos de Oracle.
-     *
-     * Lista:
-     * contiene todos los tickets.
-     *
-     * Cola:
-     * contiene solamente los tickets PENDIENTES.
-     *
-     * Pila:
-     * contiene los tickets que ya fueron ATENDIDOS.
-     */
+    // Carga la lista, la cola y la pila con lo que hay en Oracle
     public static synchronized void cargarDatos() {
 
         if (datosCargados) {
@@ -86,9 +75,7 @@ public class AppData {
         colaPendientes.vaciar();
         pilaHistorial.vaciar();
 
-        // -----------------------------
-        // LISTA GENERAL Y COLA FIFO
-        // -----------------------------
+        // Lista general y cola FIFO
 
         List<Ticket> ticketsBD = ticketDAO.listarTodos();
 
@@ -101,27 +88,15 @@ public class AppData {
             }
         }
 
-        // -----------------------------
-        // PILA LIFO
-        // -----------------------------
+        // Pila LIFO
 
         List<Ticket> historialBD =
                 historialDAO.listarAtendidos();
 
-        /*
-         * listarAtendidos() devuelve:
-         * más antiguo -> más reciente.
-         *
-         * Al apilarlos en ese orden,
-         * el más reciente termina arriba.
-         */
+        // Vienen del mas viejo al mas nuevo
         for (Ticket ticket : historialBD) {
 
-            /*
-             * Usamos el objeto de listaGeneral cuando existe.
-             * Así todas las estructuras comparten el mismo Ticket
-             * y cualquier cambio de estado se refleja correctamente.
-             */
+            // Usamos el mismo objeto de la lista
             Ticket ticketGeneral = null;
 
             for (Ticket actual : listaGeneral) {

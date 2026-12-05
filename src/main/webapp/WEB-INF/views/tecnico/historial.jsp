@@ -60,7 +60,7 @@
 
         <nav class="sidebar-menu">
             <p class="sidebar-title">Menú</p>
-            <a href="<%= ctx %>/tecnico/inicio" class="sidebar-link">
+            <a href="<%= request.getContextPath() %>/tecnico/inicio" class="sidebar-link">
                 <span class="sidebar-icon">⌂</span> Inicio
             </a>
             <a href="<%= ctx %>/tecnico/pendientes" class="sidebar-link">

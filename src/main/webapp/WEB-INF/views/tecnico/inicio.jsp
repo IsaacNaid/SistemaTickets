@@ -1,24 +1,34 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="mx.edu.utez.sistematickets.model.Ticket" %>
+<%
+    Integer pendientes = (Integer) request.getAttribute("pendientes");
+    Integer enProceso = (Integer) request.getAttribute("enProceso");
+    Integer resueltos = (Integer) request.getAttribute("resueltos");
+    Ticket proximoTicket = (Ticket) request.getAttribute("proximoTicket");
+
+    if (pendientes == null) pendientes = 0;
+    if (enProceso == null) enProceso = 0;
+    if (resueltos == null) resueltos = 0;
+%>
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Inicio Técnico | Sistema de Tickets</title>
 
     <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/assets/css/styles.css">
+          href="<%= request.getContextPath() %>/assets/css/styles.css">
 </head>
 
 <body>
 
 <div class="app-layout">
+
     <aside class="sidebar">
 
         <div class="sidebar-header">
-
             <div class="sidebar-brand">
 
                 <div class="sidebar-logo">
@@ -31,72 +41,57 @@
                 </div>
 
             </div>
-
         </div>
-
 
         <nav class="sidebar-menu">
 
             <p class="sidebar-title">Menú</p>
 
-            <!-- Inicio -->
-            <a href="${pageContext.request.contextPath}/tecnico/inicio"
+            <a href="<%= request.getContextPath() %>/tecnico/inicio"
                class="sidebar-link active">
-
                 <span class="sidebar-icon">⌂</span>
                 Inicio
-
             </a>
 
-            <!-- Tickets pendientes -->
-            <a href="${pageContext.request.contextPath}/tecnico/pendientes"
+            <a href="<%= request.getContextPath() %>/tecnico/pendientes"
                class="sidebar-link">
-
                 <span class="sidebar-icon">≡</span>
                 Tickets pendientes
-
             </a>
-            <a href="${pageContext.request.contextPath}/tecnico/historial"
-               class="sidebar-link">
 
+            <a href="<%= request.getContextPath() %>/tecnico/historial"
+               class="sidebar-link">
                 <span class="sidebar-icon">↺</span>
                 Historial reciente
-
             </a>
 
         </nav>
 
-
         <div class="sidebar-footer">
 
-            <a href="${pageContext.request.contextPath}/"
+            <a href="<%= request.getContextPath() %>/logout"
                class="sidebar-link">
-
                 <span class="sidebar-icon">↪</span>
                 Cerrar sesión
-
             </a>
 
         </div>
 
     </aside>
+
+
     <header class="topbar">
 
         <div class="topbar-left">
-
             <h1>Sistema de Tickets</h1>
             <p>Gestión de soporte técnico</p>
-
         </div>
-
 
         <div class="topbar-user">
 
             <div class="user-info">
-
                 <strong>Técnico</strong>
                 <span>Soporte</span>
-
             </div>
 
             <div class="user-avatar">
@@ -106,12 +101,12 @@
         </div>
 
     </header>
+
+
     <main class="main-content">
 
         <div class="content-container">
 
-
-            <!-- Encabezado -->
             <div class="page-header">
 
                 <h2>Bienvenido</h2>
@@ -121,17 +116,15 @@
                 </p>
 
             </div>
+
+
             <div class="cards-grid">
 
-
-                <!-- Pendientes -->
                 <div class="stat-card">
 
                     <div class="stat-info">
-
                         <span>Tickets pendientes</span>
-                        <strong>0</strong>
-
+                        <strong><%= pendientes %></strong>
                     </div>
 
                     <div class="stat-icon">
@@ -139,13 +132,13 @@
                     </div>
 
                 </div>
+
+
                 <div class="stat-card">
 
                     <div class="stat-info">
-
                         <span>En proceso</span>
-                        <strong>0</strong>
-
+                        <strong><%= enProceso %></strong>
                     </div>
 
                     <div class="stat-icon">
@@ -153,13 +146,13 @@
                     </div>
 
                 </div>
+
+
                 <div class="stat-card">
 
                     <div class="stat-info">
-
                         <span>Resueltos</span>
-                        <strong>0</strong>
-
+                        <strong><%= resueltos %></strong>
                     </div>
 
                     <div class="stat-icon">
@@ -169,39 +162,76 @@
                 </div>
 
             </div>
+
+
             <div class="card">
 
                 <div class="card-header">
 
                     <div>
-
                         <h3>Próximo ticket por atender</h3>
 
                         <p>
                             Los tickets se atienden en el orden
                             en que fueron registrados.
                         </p>
-
                     </div>
 
                 </div>
-                <div class="empty-state">
 
-                    <h3>No hay tickets pendientes</h3>
 
-                    <p>
-                        Cuando un usuario registre un ticket,
-                        aparecerá aquí para ser atendido.
-                    </p>
+                <% if (proximoTicket != null) { %>
 
-                    <a href="${pageContext.request.contextPath}/tecnico/pendientes"
-                       class="btn btn-primary">
+                    <div class="ticket-preview">
 
-                        Ver tickets pendientes
+                        <div class="ticket-preview-info">
 
-                    </a>
+                            <span class="ticket-folio">
+                                <%= proximoTicket.getFolio() %>
+                            </span>
 
-                </div>
+                            <h3>
+                                <%= proximoTicket.getTitulo() %>
+                            </h3>
+
+                            <p>
+                                Prioridad:
+                                <strong><%= proximoTicket.getPrioridad() %></strong>
+
+                                &nbsp; · &nbsp;
+
+                                Estado:
+                                <strong><%= proximoTicket.getEstado() %></strong>
+                            </p>
+
+                        </div>
+
+                        <a href="<%= request.getContextPath() %>/tecnico/pendientes"
+                           class="btn btn-primary">
+                            Ver cola de atención
+                        </a>
+
+                    </div>
+
+                <% } else { %>
+
+                    <div class="empty-state">
+
+                        <h3>No hay tickets pendientes</h3>
+
+                        <p>
+                            Cuando un usuario registre un ticket,
+                            aparecerá aquí para ser atendido.
+                        </p>
+
+                        <a href="<%= request.getContextPath() %>/tecnico/pendientes"
+                           class="btn btn-primary">
+                            Ver tickets pendientes
+                        </a>
+
+                    </div>
+
+                <% } %>
 
             </div>
 
@@ -212,5 +242,4 @@
 </div>
 
 </body>
-
 </html>

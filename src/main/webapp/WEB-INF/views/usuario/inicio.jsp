@@ -42,7 +42,7 @@
             <p class="sidebar-title">Menú</p>
 
             <!-- Inicio -->
-            <a href="${pageContext.request.contextPath}/usuario/inicio"
+            <a href="<%= request.getContextPath() %>/usuario/inicio"
                class="sidebar-link active">
 
                 <span class="sidebar-icon">⌂</span>

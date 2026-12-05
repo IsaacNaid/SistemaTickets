@@ -12,6 +12,7 @@ public class Ticket {
     private String prioridad;
     private String estado;
     private String usuario;
+    private String nombreUsuario;
 
     public Ticket() {
     }
@@ -80,6 +81,14 @@ public class Ticket {
 
     public void setUsuario(String usuario) {
         this.usuario = usuario;
+    }
+
+    public String getNombreUsuario() {
+        return nombreUsuario;
+    }
+
+    public void setNombreUsuario(String nombreUsuario) {
+        this.nombreUsuario = nombreUsuario;
     }
     @Override
     public String toString() {

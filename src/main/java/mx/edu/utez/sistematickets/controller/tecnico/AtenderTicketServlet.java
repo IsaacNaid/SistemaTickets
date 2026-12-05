@@ -1,63 +1,86 @@
 package mx.edu.utez.sistematickets.controller.tecnico;
 
-import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 import mx.edu.utez.sistematickets.model.Ticket;
 import mx.edu.utez.sistematickets.repository.AppData;
+import mx.edu.utez.sistematickets.repository.HistorialDAO;
 import mx.edu.utez.sistematickets.repository.TicketDAO;
-import mx.edu.utez.sistematickets.structure.ColaTickets;
 
 import java.io.IOException;
 
-@WebServlet("/tecnico/atender")
+@WebServlet(name = "AtenderTicketServlet", value = "/tecnico/atender")
 public class AtenderTicketServlet extends HttpServlet {
 
     private final TicketDAO ticketDAO = new TicketDAO();
+    private final HistorialDAO historialDAO = new HistorialDAO();
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response) throws IOException {
 
-        ColaTickets cola = AppData.getColaPendientes();
-        Ticket primero = cola.consultarPrimero();
+        Ticket siguiente = AppData.getColaPendientes().consultarPrimero();
 
-        if (primero == null) {
-            resp.sendRedirect(req.getContextPath()
-                    + "/tecnico/pendientes?msg=vacia");
+        if (siguiente == null) {
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/tecnico/pendientes?msg=vacia"
+            );
             return;
         }
 
-        try {
-            boolean actualizado = ticketDAO.actualizarEstado(
-                    primero.getFolio(),
-                    Ticket.EN_PROCESO
+        boolean actualizado =
+                ticketDAO.actualizarEstado(
+                        siguiente.getFolio(),
+                        Ticket.EN_PROCESO
+                );
+
+        if (!actualizado) {
+            response.sendRedirect(
+                    request.getContextPath()
+                            + "/tecnico/pendientes?msg=error"
             );
-
-            if (!actualizado) {
-                resp.sendRedirect(req.getContextPath()
-                        + "/tecnico/pendientes?msg=error");
-                return;
-            }
-
-            Ticket atendido = cola.desencolar();
-
-            if (atendido != null) {
-                atendido.setEstado(Ticket.EN_PROCESO);
-
-                // Guardamos el último ticket atendido en la pila LIFO
-                AppData.getPilaHistorial().apilar(atendido);
-            }
-
-            resp.sendRedirect(req.getContextPath()
-                    + "/tecnico/pendientes?msg=atendido");
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            resp.sendRedirect(req.getContextPath()
-                    + "/tecnico/pendientes?msg=error");
+            return;
         }
+
+        Ticket atendido =
+                AppData.getColaPendientes().desencolar();
+
+        if (atendido != null) {
+
+            atendido.setEstado(Ticket.EN_PROCESO);
+
+            AppData.getPilaHistorial().apilar(atendido);
+
+            HttpSession session = request.getSession(false);
+
+            Integer idTecnico = null;
+
+            if (session != null
+                    && session.getAttribute("idUsuario") != null) {
+
+                Object id = session.getAttribute("idUsuario");
+
+                if (id instanceof Integer) {
+                    idTecnico = (Integer) id;
+                } else if (id instanceof Number) {
+                    idTecnico = ((Number) id).intValue();
+                }
+            }
+
+            historialDAO.registrar(
+                    atendido.getFolio(),
+                    idTecnico,
+                    "ATENDIDO"
+            );
+        }
+
+        response.sendRedirect(
+                request.getContextPath()
+                        + "/tecnico/pendientes?msg=atendido"
+        );
     }
 }

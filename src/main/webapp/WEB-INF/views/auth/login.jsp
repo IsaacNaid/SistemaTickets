@@ -72,51 +72,111 @@
       </div>
 
 
+      <!-- Mensajes -->
+      <%
+        String error = request.getParameter("error");
+        String registro = request.getParameter("registro");
+
+        if ("credenciales".equals(error)) {
+      %>
+
+      <div class="alert alert-error">
+        Correo o contraseña incorrectos.
+      </div>
+
+      <%
+      } else if ("campos".equals(error)) {
+      %>
+
+      <div class="alert alert-error">
+        Completa todos los campos.
+      </div>
+
+      <%
+      } else if ("rol".equals(error)) {
+      %>
+
+      <div class="alert alert-error">
+        El usuario no tiene un rol válido.
+      </div>
+
+      <%
+        }
+
+        if ("ok".equals(registro)) {
+      %>
+
+      <div class="alert alert-success">
+        Cuenta creada correctamente. Ya puedes iniciar sesión.
+      </div>
+
+      <%
+        }
+      %>
+
+
+      <!-- Formulario -->
       <form class="login-form"
             action="${pageContext.request.contextPath}/login"
             method="post">
 
+
         <!-- Correo -->
         <div class="form-group">
-          <label for="correo">Correo electrónico</label>
+
+          <label for="correo">
+            Correo electrónico
+          </label>
 
           <input
                   type="email"
                   id="correo"
                   name="correo"
                   placeholder="correo@ejemplo.com"
+                  autocomplete="email"
                   required>
+
         </div>
 
 
         <!-- Contraseña -->
         <div class="form-group">
-          <label for="password">Contraseña</label>
+
+          <label for="password">
+            Contraseña
+          </label>
 
           <input
                   type="password"
                   id="password"
                   name="password"
                   placeholder="Ingresa tu contraseña"
+                  autocomplete="current-password"
                   required>
-        </div>
 
-
-        <!-- Rol -->
-        <div class="form-group">
-          <label for="rol">Tipo de usuario</label>
-
-          <select id="rol" name="rol" required>
-            <option value="usuario">Usuario</option>
-            <option value="tecnico">Técnico de soporte</option>
-          </select>
         </div>
 
 
         <!-- Botón -->
-        <button type="submit" class="btn btn-primary">
+        <button
+                type="submit"
+                class="btn btn-primary">
+
           Iniciar sesión
+
         </button>
+
+
+        <!-- Registro -->
+        <p style="text-align: center; margin-top: 18px;">
+
+          ¿No tienes una cuenta?
+
+          <a href="${pageContext.request.contextPath}/registro">
+            Crear cuenta
+          </a>
+
+        </p>
 
       </form>
 

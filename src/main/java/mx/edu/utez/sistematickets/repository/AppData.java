@@ -15,16 +15,13 @@ public class AppData {
     // Estructura 2: cola FIFO de tickets pendientes
     private static final ColaTickets colaPendientes = new ColaTickets();
 
-    // Estructura 3: pila LIFO con los tickets atendidos
+    // Estructura 3: pila LIFO de tickets atendidos
     private static final PilaHistorial pilaHistorial = new PilaHistorial();
 
-    // DAO que se comunica con Oracle
     private static final TicketDAO ticketDAO = new TicketDAO();
+    private static final HistorialDAO historialDAO = new HistorialDAO();
 
-    // Se utiliza para generar folios consecutivos
     private static int contadorFolios = 0;
-
-    // Evita cargar varias veces los mismos datos
     private static boolean datosCargados = false;
 
     private AppData() {
@@ -41,6 +38,7 @@ public class AppData {
     }
 
     public static PilaHistorial getPilaHistorial() {
+        cargarDatos();
         return pilaHistorial;
     }
 
@@ -67,12 +65,16 @@ public class AppData {
     }
 
     /**
-     * Carga los tickets guardados en Oracle.
+     * Carga las estructuras en memoria usando los datos de Oracle.
      *
-     * La lista general contiene todos los tickets.
-     * La cola solamente contiene los tickets PENDIENTES.
+     * Lista:
+     * contiene todos los tickets.
      *
-     * Este método solamente realiza la carga una vez.
+     * Cola:
+     * contiene solamente los tickets PENDIENTES.
+     *
+     * Pila:
+     * contiene los tickets que ya fueron ATENDIDOS.
      */
     public static synchronized void cargarDatos() {
 
@@ -82,6 +84,11 @@ public class AppData {
 
         listaGeneral.clear();
         colaPendientes.vaciar();
+        pilaHistorial.vaciar();
+
+        // -----------------------------
+        // LISTA GENERAL Y COLA FIFO
+        // -----------------------------
 
         List<Ticket> ticketsBD = ticketDAO.listarTodos();
 
@@ -94,15 +101,70 @@ public class AppData {
             }
         }
 
-        // Recuperamos el último folio para continuar la numeración
-        contadorFolios = ticketDAO.obtenerUltimoNumeroFolio();
+        // -----------------------------
+        // PILA LIFO
+        // -----------------------------
+
+        List<Ticket> historialBD =
+                historialDAO.listarAtendidos();
+
+        /*
+         * listarAtendidos() devuelve:
+         * más antiguo -> más reciente.
+         *
+         * Al apilarlos en ese orden,
+         * el más reciente termina arriba.
+         */
+        for (Ticket ticket : historialBD) {
+
+            /*
+             * Usamos el objeto de listaGeneral cuando existe.
+             * Así todas las estructuras comparten el mismo Ticket
+             * y cualquier cambio de estado se refleja correctamente.
+             */
+            Ticket ticketGeneral = null;
+
+            for (Ticket actual : listaGeneral) {
+                if (actual.getFolio().equalsIgnoreCase(ticket.getFolio())) {
+                    ticketGeneral = actual;
+                    break;
+                }
+            }
+
+            if (ticketGeneral != null) {
+                pilaHistorial.apilar(ticketGeneral);
+            } else {
+                pilaHistorial.apilar(ticket);
+            }
+        }
+
+        contadorFolios =
+                ticketDAO.obtenerUltimoNumeroFolio();
 
         datosCargados = true;
 
-        System.out.println("===== DATOS CARGADOS DESDE ORACLE =====");
-        System.out.println("Tickets totales: " + listaGeneral.size());
-        System.out.println("Tickets pendientes: " + colaPendientes.tamanio());
-        System.out.println("Ultimo numero de folio: " + contadorFolios);
-        System.out.println("========================================");
+        System.out.println(
+                "===== DATOS CARGADOS DESDE ORACLE ====="
+        );
+
+        System.out.println(
+                "Tickets totales: " + listaGeneral.size()
+        );
+
+        System.out.println(
+                "Tickets pendientes: " + colaPendientes.tamanio()
+        );
+
+        System.out.println(
+                "Tickets en historial: " + pilaHistorial.tamanio()
+        );
+
+        System.out.println(
+                "Ultimo numero de folio: " + contadorFolios
+        );
+
+        System.out.println(
+                "========================================"
+        );
     }
 }

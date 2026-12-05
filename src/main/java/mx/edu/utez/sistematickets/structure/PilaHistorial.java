@@ -57,6 +57,11 @@ public class PilaHistorial {
         return tamanio;
     }
 
+    public synchronized void vaciar() {
+        cima = null;
+        tamanio = 0;
+    }
+
     //Aqui recorremos de la cima al fondo (mas reciente primero) y devuelve una copia
     //No modifica la pila.  0(n)
     public synchronized List<Ticket> recorrer() {

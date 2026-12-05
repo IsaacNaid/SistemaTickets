@@ -6,11 +6,16 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import mx.edu.utez.sistematickets.model.Usuario;
+import mx.edu.utez.sistematickets.repository.UsuarioDAO;
+import mx.edu.utez.sistematickets.security.PasswordHash;
 
 import java.io.IOException;
 
 @WebServlet(name = "AuthServlet", value = "/login")
 public class AuthServlet extends HttpServlet {
+
+    private final UsuarioDAO usuarioDAO = new UsuarioDAO();
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -20,29 +25,47 @@ public class AuthServlet extends HttpServlet {
 
         String correo = request.getParameter("correo");
         String password = request.getParameter("password");
-        String rol = request.getParameter("rol");
 
+        // Validamos que los campos no vengan vacíos.
         if (correo == null || correo.isBlank()
-                || password == null || password.isBlank()
-                || rol == null || rol.isBlank()) {
+                || password == null || password.isBlank()) {
 
-            response.sendRedirect(request.getContextPath() + "/");
+            response.sendRedirect(
+                    request.getContextPath() + "/?error=campos"
+            );
             return;
         }
 
-        // Guardamos los datos básicos del usuario durante su sesión.
+        // Buscamos al usuario en Oracle por su correo.
+        Usuario usuario = usuarioDAO.buscarPorCorreo(correo);
+
+        // Si no existe el correo o la contraseña no coincide, no entra.
+        if (usuario == null
+                || !PasswordHash.verificar(password, usuario.getPasswordHash())) {
+
+            response.sendRedirect(
+                    request.getContextPath() + "/?error=credenciales"
+            );
+            return;
+        }
+
+        // Las credenciales son correctas. Creamos la sesión.
         HttpSession session = request.getSession();
 
-        session.setAttribute("correo", correo.trim());
-        session.setAttribute("rol", rol);
+        session.setAttribute("idUsuario", usuario.getIdUsuario());
+        session.setAttribute("nombre", usuario.getNombre());
+        session.setAttribute("correo", usuario.getCorreo());
+        session.setAttribute("rol", usuario.getRol());
 
-        if ("usuario".equals(rol)) {
+        // El rol ya no lo elige la persona.
+        // Se obtiene directamente de Oracle.
+        if ("USUARIO".equalsIgnoreCase(usuario.getRol())) {
 
             response.sendRedirect(
                     request.getContextPath() + "/usuario/inicio"
             );
 
-        } else if ("tecnico".equals(rol)) {
+        } else if ("TECNICO".equalsIgnoreCase(usuario.getRol())) {
 
             response.sendRedirect(
                     request.getContextPath() + "/tecnico/inicio"
@@ -50,8 +73,13 @@ public class AuthServlet extends HttpServlet {
 
         } else {
 
+            // Si por alguna razón tiene un rol no reconocido,
+            // destruimos la sesión.
             session.invalidate();
-            response.sendRedirect(request.getContextPath() + "/");
+
+            response.sendRedirect(
+                    request.getContextPath() + "/?error=rol"
+            );
         }
     }
 }

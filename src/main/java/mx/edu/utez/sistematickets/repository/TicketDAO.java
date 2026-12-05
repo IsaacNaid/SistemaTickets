@@ -53,7 +53,8 @@ public class TicketDAO {
                        T.CATEGORIA,
                        T.PRIORIDAD,
                        T.ESTADO,
-                       U.CORREO
+                       U.CORREO,
+                       U.NOMBRE
                 FROM TICKETS T
                 INNER JOIN USUARIOS U
                     ON T.ID_USUARIO = U.ID_USUARIO
@@ -88,7 +89,8 @@ public class TicketDAO {
                        T.CATEGORIA,
                        T.PRIORIDAD,
                        T.ESTADO,
-                       U.CORREO
+                       U.CORREO,
+                       U.NOMBRE
                 FROM TICKETS T
                 INNER JOIN USUARIOS U
                     ON T.ID_USUARIO = U.ID_USUARIO
@@ -164,7 +166,7 @@ public class TicketDAO {
     // Convierte una fila de Oracle en un objeto Ticket.
     private Ticket convertirTicket(ResultSet rs) throws SQLException {
 
-        return new Ticket(
+        Ticket ticket = new Ticket(
                 rs.getString("FOLIO"),
                 rs.getString("TITULO"),
                 rs.getString("DESCRIPCION"),
@@ -173,5 +175,9 @@ public class TicketDAO {
                 rs.getString("ESTADO"),
                 rs.getString("CORREO")
         );
+
+        ticket.setNombreUsuario(rs.getString("NOMBRE"));
+
+        return ticket;
     }
 }

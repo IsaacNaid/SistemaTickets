@@ -1,4 +1,3 @@
-```jsp
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <!DOCTYPE html>
 <html lang="es">
@@ -16,6 +15,8 @@
 <body>
 
 <div class="app-layout">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="sidebar-header">
@@ -49,6 +50,7 @@
 
             </a>
 
+
             <!-- Nuevo ticket -->
             <a href="${pageContext.request.contextPath}/usuario/nuevo-ticket"
                class="sidebar-link">
@@ -57,6 +59,7 @@
                 Nuevo ticket
 
             </a>
+
 
             <!-- Mis tickets -->
             <a href="${pageContext.request.contextPath}/usuario/mis-tickets"
@@ -83,6 +86,9 @@
         </div>
 
     </aside>
+
+
+    <!-- TOPBAR -->
     <header class="topbar">
 
         <div class="topbar-left">
@@ -109,12 +115,15 @@
         </div>
 
     </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
     <main class="main-content">
 
         <div class="content-container">
 
 
-            <!-- Encabezado -->
+            <!-- ENCABEZADO -->
             <div class="page-header">
 
                 <h2>Bienvenido</h2>
@@ -124,6 +133,9 @@
                 </p>
 
             </div>
+
+
+            <!-- ESTADÍSTICAS -->
             <div class="cards-grid">
 
 
@@ -133,7 +145,10 @@
                     <div class="stat-info">
 
                         <span>Mis tickets</span>
-                        <strong>0</strong>
+
+                        <strong>
+                            ${totalTickets}
+                        </strong>
 
                     </div>
 
@@ -150,7 +165,10 @@
                     <div class="stat-info">
 
                         <span>Pendientes</span>
-                        <strong>0</strong>
+
+                        <strong>
+                            ${pendientes}
+                        </strong>
 
                     </div>
 
@@ -167,7 +185,10 @@
                     <div class="stat-info">
 
                         <span>Resueltos</span>
-                        <strong>0</strong>
+
+                        <strong>
+                            ${resueltos}
+                        </strong>
 
                     </div>
 
@@ -180,9 +201,7 @@
             </div>
 
 
-            <!-- =========================
-                 ACCIONES RÁPIDAS
-                 ========================= -->
+            <!-- ACCIONES RÁPIDAS -->
             <div class="card">
 
                 <div class="card-header">
@@ -206,6 +225,7 @@
                         + Nuevo ticket
 
                     </a>
+
 
                     <a href="${pageContext.request.contextPath}/usuario/mis-tickets"
                        class="btn btn-secondary">

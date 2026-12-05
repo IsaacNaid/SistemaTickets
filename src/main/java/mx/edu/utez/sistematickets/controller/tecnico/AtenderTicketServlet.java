@@ -46,6 +46,9 @@ public class AtenderTicketServlet extends HttpServlet {
 
             if (atendido != null) {
                 atendido.setEstado(Ticket.EN_PROCESO);
+
+                // Guardamos el último ticket atendido en la pila LIFO
+                AppData.getPilaHistorial().apilar(atendido);
             }
 
             resp.sendRedirect(req.getContextPath()

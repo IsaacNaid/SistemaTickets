@@ -2,6 +2,7 @@ package mx.edu.utez.sistematickets.repository;
 
 import mx.edu.utez.sistematickets.model.Ticket;
 import mx.edu.utez.sistematickets.structure.ColaTickets;
+import mx.edu.utez.sistematickets.structure.PilaHistorial;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,9 @@ public class AppData {
 
     // Estructura 2: cola FIFO de tickets pendientes
     private static final ColaTickets colaPendientes = new ColaTickets();
+
+    // Estructura 3: pila LIFO con los tickets atendidos
+    private static final PilaHistorial pilaHistorial = new PilaHistorial();
 
     // DAO que se comunica con Oracle
     private static final TicketDAO ticketDAO = new TicketDAO();
@@ -34,6 +38,10 @@ public class AppData {
     public static ColaTickets getColaPendientes() {
         cargarDatos();
         return colaPendientes;
+    }
+
+    public static PilaHistorial getPilaHistorial() {
+        return pilaHistorial;
     }
 
     public static synchronized String generarFolio() {

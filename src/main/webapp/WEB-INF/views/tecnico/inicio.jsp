@@ -56,6 +56,13 @@
                 Tickets pendientes
 
             </a>
+            <a href="${pageContext.request.contextPath}/tecnico/historial"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">↺</span>
+                Historial reciente
+
+            </a>
 
         </nav>
 

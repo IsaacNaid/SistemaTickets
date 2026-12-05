@@ -50,7 +50,7 @@ public final class PasswordHash {
             return false;
         }
         String[] partes = hashGuardado.split("\\$");
-        if (partes.length != 4 || PREFIJO.equals(partes[0])){
+        if (partes.length != 4 || !PREFIJO.equals(partes[0])){
             return false;
         }
         try {
